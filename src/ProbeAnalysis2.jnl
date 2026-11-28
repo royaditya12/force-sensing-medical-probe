@@ -1,0 +1,627 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.openStep('D:/BTP - files/Assem2.STEP', scaleFromFile=OFF)
+mdb.models['Model-1'].PartFromGeometryFile(combine=False, dimensionality=
+    THREE_D, geometryFile=mdb.acis, name='Assem2-1', type=DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=2, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-2', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=3, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-3', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=4, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-4', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=5, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-5', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=6, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-6', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=7, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-7', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=8, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-8', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=9, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-9', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].PartFromGeometryFile(bodyNum=10, combine=False, 
+    dimensionality=THREE_D, geometryFile=mdb.acis, name='Assem2-10', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].Material(name='Steel')
+mdb.models['Model-1'].materials['Steel'].Density(table=((7800.0, ), ))
+mdb.models['Model-1'].materials['Steel'].Elastic(table=((200000.0, 0.28), ))
+mdb.models['Model-1'].materials['Steel'].Plastic(table=((236.0, 0.0), (420.0, 
+    0.2)))
+mdb.models['Model-1'].HomogeneousSolidSection(material='Steel', name=
+    'Section-1', thickness=None)
+mdb.models['Model-1'].parts['Assem2-1'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-1'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-1'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-1'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-2'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-2'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-2'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-2'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-3'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-3'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-3'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-3'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-4'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-4'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-4'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-4'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-5'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-5'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-5'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-5'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-6'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-6'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-6'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-6'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-7'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-7'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-7'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-7'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-8'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-8'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-8'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-8'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-9'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-9'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-9'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-9'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['Assem2-10'].Set(cells=
+    mdb.models['Model-1'].parts['Assem2-10'].cells.getSequenceFromMask((
+    '[#1 ]', ), ), name='Set-1')
+mdb.models['Model-1'].parts['Assem2-10'].SectionAssignment(offset=0.0, 
+    offsetField='', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['Assem2-10'].sets['Set-1'], sectionName=
+    'Section-1', thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-1-1', 
+    part=mdb.models['Model-1'].parts['Assem2-1'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-2-1', 
+    part=mdb.models['Model-1'].parts['Assem2-2'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-3-1', 
+    part=mdb.models['Model-1'].parts['Assem2-3'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-4-1', 
+    part=mdb.models['Model-1'].parts['Assem2-4'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-5-1', 
+    part=mdb.models['Model-1'].parts['Assem2-5'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-6-1', 
+    part=mdb.models['Model-1'].parts['Assem2-6'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-7-1', 
+    part=mdb.models['Model-1'].parts['Assem2-7'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-8-1', 
+    part=mdb.models['Model-1'].parts['Assem2-8'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-9-1', 
+    part=mdb.models['Model-1'].parts['Assem2-9'])
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='Assem2-10-1', 
+    part=mdb.models['Model-1'].parts['Assem2-10'])
+mdb.models['Model-1'].rootAssembly.translate(instanceList=('Assem2-1-1', 
+    'Assem2-2-1', 'Assem2-3-1', 'Assem2-4-1', 'Assem2-5-1', 'Assem2-6-1', 
+    'Assem2-7-1', 'Assem2-8-1', 'Assem2-9-1', 'Assem2-10-1'), vector=(
+    -48.12982, -13.921392, 29.760049))
+mdb.models['Model-1'].rootAssembly.translate(instanceList=('Assem2-1-1', 
+    'Assem2-2-1', 'Assem2-3-1', 'Assem2-4-1', 'Assem2-5-1', 'Assem2-6-1', 
+    'Assem2-7-1', 'Assem2-8-1', 'Assem2-9-1', 'Assem2-10-1'), vector=(
+    -96.25964, -27.842784, 59.520098))
+mdb.models['Model-1'].rootAssembly.translate(instanceList=('Assem2-1-1', 
+    'Assem2-2-1', 'Assem2-3-1', 'Assem2-4-1', 'Assem2-5-1', 'Assem2-6-1', 
+    'Assem2-7-1', 'Assem2-8-1', 'Assem2-9-1', 'Assem2-10-1'), vector=(
+    192.51928, 55.685568, -119.040196))
+mdb.models['Model-1'].rootAssembly.Surface(name='m_Surf-1', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-1-1'].faces.getSequenceFromMask(
+    ('[#40 ]', ), ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-1', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-10-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-6-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), ))
+mdb.models['Model-1'].Tie(adjust=ON, master=
+    mdb.models['Model-1'].rootAssembly.surfaces['m_Surf-1'], name=
+    'Constraint-1', positionToleranceMethod=COMPUTED, slave=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-1'], thickness=ON, 
+    tieRotations=ON)
+mdb.models['Model-1'].rootAssembly.Surface(name='m_Surf-3', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-1-1'].faces.getSequenceFromMask(
+    ('[#10 ]', ), ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-3', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-4-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-5-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), ))
+mdb.models['Model-1'].Tie(adjust=ON, master=
+    mdb.models['Model-1'].rootAssembly.surfaces['m_Surf-3'], name=
+    'Constraint-2', positionToleranceMethod=COMPUTED, slave=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-3'], thickness=ON, 
+    tieRotations=ON)
+mdb.models['Model-1'].rootAssembly.Surface(name='m_Surf-5', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-1-1'].faces.getSequenceFromMask(
+    ('[#400 ]', ), ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-5', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-9-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-7-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), ))
+mdb.models['Model-1'].Tie(adjust=ON, master=
+    mdb.models['Model-1'].rootAssembly.surfaces['m_Surf-5'], name=
+    'Constraint-3', positionToleranceMethod=COMPUTED, slave=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-5'], thickness=ON, 
+    tieRotations=ON)
+mdb.models['Model-1'].rootAssembly.Surface(name='m_Surf-7', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-1-1'].faces.getSequenceFromMask(
+    ('[#100 ]', ), ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-7', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-8-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-2-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), ))
+mdb.models['Model-1'].Tie(adjust=ON, master=
+    mdb.models['Model-1'].rootAssembly.surfaces['m_Surf-7'], name=
+    'Constraint-4', positionToleranceMethod=COMPUTED, slave=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-7'], thickness=ON, 
+    tieRotations=ON)
+mdb.models['Model-1'].parts['Assem2-1'].Surface(name='Surf_cylinder', 
+    side1Faces=
+    mdb.models['Model-1'].parts['Assem2-1'].faces.getSequenceFromMask((
+    '[#801 ]', ), ))
+mdb.models['Model-1'].parts['Assem2-3'].Surface(name='Surf_shaft', side1Faces=
+    mdb.models['Model-1'].parts['Assem2-3'].faces.getSequenceFromMask(('[#6 ]', 
+    ), ))
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.models['Model-1'].Tie(adjust=ON, master=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-3-1'].surfaces['Surf_shaft']
+    , name='Constraint-5(Shaft_cylinder)', positionToleranceMethod=COMPUTED, 
+    slave=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-1-1'].surfaces['Surf_cylinder']
+    , thickness=ON, tieRotations=ON)
+mdb.models['Model-1'].rootAssembly.Set(faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-10-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-6-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-8-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-2-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-9-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-7-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-4-1'].faces.getSequenceFromMask(
+    mask=('[#20 ]', ), )+\
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-5-1'].faces.getSequenceFromMask(
+    mask=('[#10 ]', ), ), name='Set-1')
+mdb.models['Model-1'].EncastreBC(createStepName='Initial', localCsys=None, 
+    name='BC-1', region=mdb.models['Model-1'].rootAssembly.sets['Set-1'])
+mdb.models['Model-1'].rootAssembly.ReferencePoint(point=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-3-1'].vertices[2])
+mdb.models['Model-1'].rootAssembly.Set(name='m_Set-2', referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[31], ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-9', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-3-1'].faces.getSequenceFromMask(
+    ('[#11 ]', ), ))
+mdb.models['Model-1'].Coupling(controlPoint=
+    mdb.models['Model-1'].rootAssembly.sets['m_Set-2'], couplingType=
+    DISTRIBUTING, influenceRadius=WHOLE_SURFACE, localCsys=None, name=
+    'Tip_coupling', surface=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-9'], u1=ON, u2=ON, u3=
+    ON, ur1=ON, ur2=ON, ur3=ON, weightingMethod=QUADRATIC)
+mdb.models['Model-1'].rootAssembly.rotate(angle=90.0, axisDirection=(1.0, 0.0, 
+    0.0), axisPoint=(0.0, 0.0, 0.0), instanceList=('Assem2-1-1', 'Assem2-2-1', 
+    'Assem2-3-1', 'Assem2-4-1', 'Assem2-5-1', 'Assem2-6-1', 'Assem2-7-1', 
+    'Assem2-8-1', 'Assem2-9-1', 'Assem2-10-1'))
+del mdb.models['Model-1'].rootAssembly.features['RP-1']
+del mdb.models['Model-1'].constraints['Tip_coupling']
+mdb.models['Model-1'].rootAssembly.ReferencePoint(point=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-3-1'].vertices[2])
+mdb.models['Model-1'].rootAssembly.Set(name='m_Set-3', referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[34], ))
+mdb.models['Model-1'].rootAssembly.Surface(name='s_Surf-10', side1Faces=
+    mdb.models['Model-1'].rootAssembly.instances['Assem2-3-1'].faces.getSequenceFromMask(
+    ('[#11 ]', ), ))
+mdb.models['Model-1'].Coupling(controlPoint=
+    mdb.models['Model-1'].rootAssembly.sets['m_Set-3'], couplingType=
+    DISTRIBUTING, influenceRadius=WHOLE_SURFACE, localCsys=None, name=
+    'Tip_coupling', surface=
+    mdb.models['Model-1'].rootAssembly.surfaces['s_Surf-10'], u1=ON, u2=ON, u3=
+    ON, ur1=ON, ur2=ON, ur3=ON, weightingMethod=QUADRATIC)
+mdb.models['Model-1'].StaticStep(name='Fx', previous='Initial')
+mdb.models['Model-1'].rootAssembly.Set(name='Set-4', referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[34], ))
+mdb.models['Model-1'].ConcentratedForce(cf1=1.0, createStepName='Fx', 
+    distributionType=UNIFORM, field='', localCsys=None, name='X1N: [1,0,0]', 
+    region=mdb.models['Model-1'].rootAssembly.sets['Set-4'])
+mdb.models['Model-1'].rootAssembly.Set(name='Set-5', referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[34], ))
+mdb.models['Model-1'].ConcentratedForce(cf2=1.0, createStepName='Fx', 
+    distributionType=UNIFORM, field='', localCsys=None, name='Y 1N:[0,1,0]', 
+    region=mdb.models['Model-1'].rootAssembly.sets['Set-5'])
+mdb.models['Model-1'].rootAssembly.Set(name='Set-6', referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[34], ))
+mdb.models['Model-1'].ConcentratedForce(cf3=-1.0, createStepName='Fx', 
+    distributionType=UNIFORM, field='', localCsys=None, name='Z 1N: [0,0,-1]', 
+    region=mdb.models['Model-1'].rootAssembly.sets['Set-6'])
+mdb.models['Model-1'].parts['Assem2-2'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.15)
+mdb.models['Model-1'].parts['Assem2-2'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-2'].deleteMesh()
+mdb.models['Model-1'].parts['Assem2-2'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-2'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-2'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-2'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-2'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-2'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-3'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=2.0)
+mdb.models['Model-1'].parts['Assem2-3'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-3'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-3'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-3'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-3'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.0)
+mdb.models['Model-1'].parts['Assem2-3'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-4'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-4'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-4'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-4'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-4'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.15)
+mdb.models['Model-1'].parts['Assem2-4'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-4'].deleteMesh()
+mdb.models['Model-1'].parts['Assem2-4'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-4'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-5'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-5'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-5'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-5'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-5'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.15)
+mdb.models['Model-1'].parts['Assem2-5'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-5'].deleteMesh()
+mdb.models['Model-1'].parts['Assem2-5'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-5'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-6'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-6'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-6'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-6'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-6'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-6'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-7'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-7'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-7'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-7'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-7'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-7'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-8'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-8'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-8'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-8'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-8'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-8'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-9'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-9'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-9'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-9'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-9'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-9'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-10'].setMeshControls(elemShape=TET, 
+    regions=mdb.models['Model-1'].parts['Assem2-10'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-10'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(
+    mdb.models['Model-1'].parts['Assem2-10'].cells.getSequenceFromMask((
+    '[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-10'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.05)
+mdb.models['Model-1'].parts['Assem2-10'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-1'].setMeshControls(elemShape=TET, regions=
+    mdb.models['Model-1'].parts['Assem2-1'].cells.getSequenceFromMask(('[#1 ]', 
+    ), ), technique=FREE)
+mdb.models['Model-1'].parts['Assem2-1'].setElementType(elemTypes=(ElemType(
+    elemCode=C3D20R, elemLibrary=STANDARD), ElemType(elemCode=C3D15, 
+    elemLibrary=STANDARD), ElemType(elemCode=C3D10, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['Assem2-1'].cells.getSequenceFromMask(
+    ('[#1 ]', ), ), ))
+mdb.models['Model-1'].parts['Assem2-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=1.1)
+mdb.models['Model-1'].parts['Assem2-1'].generateMesh()
+mdb.models['Model-1'].parts['Assem2-1'].deleteMesh()
+mdb.models['Model-1'].parts['Assem2-1'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=0.7)
+mdb.models['Model-1'].parts['Assem2-1'].generateMesh()
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.Model(name='Model-1-Copy', objectToCopy=mdb.models['Model-1'])
+mdb.models['Model-1'].loads.delete(('Z 1N: [0,0,-1]', 'Y 1N:[0,1,0]'))
+mdb.models['Model-1-Copy'].loads.delete(('Z 1N: [0,0,-1]', 'X1N: [1,0,0]'))
+mdb.Model(name='Model-1-Copy_fZ', objectToCopy=mdb.models['Model-1-Copy'])
+mdb.models['Model-1-Copy_fZ'].loads['Y 1N:[0,1,0]'].setValues(cf2=0.0, cf3=-1.0
+    , distributionType=UNIFORM, field='')
+mdb.models['Model-1-Copy_fZ'].loads.changeKey(fromName='Y 1N:[0,1,0]', toName=
+    'Z 1N: [0,0,-1]')
+mdb.models.changeKey(fromName='Model-1-Copy', toName='Model-1-Copy_Fy')
+mdb.models.changeKey(fromName='Model-1', toName='Model-1_Fx')
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1_Fx', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='Job-1', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['Job-1'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-1']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-1-ASSEMBLY_M_SURF-1), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-3-ASSEMBLY_M_SURF-3), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-5-ASSEMBLY_M_SURF-5), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-7-ASSEMBLY_M_SURF-7), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_ASSEM2-1-1_SURF_CYLINDER-ASSEMBLY_ASSEM2-3-1_SURF_SHAFT), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '2 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\temp\\Job-1.odb', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 14892, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-1', 'memory': 2373.0})
+mdb.jobs['Job-1']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7502.0, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(MINIMUM_MEMORY, {'minimum_memory': 364.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'There is zero MOMENT everywhere in the model based on the default criterion. please check the value of the average MOMENT during the current iteration to verify that the MOMENT is small enough to be treated as zero. if not, please use the solution controls to reset the criterion for zero MOMENT.', 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Job-1', 'severe': 0, 'iterations': 1, 'phase': STANDARD_PHASE, 
+    'equilibrium': 1})
+mdb.jobs['Job-1']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-1'})
+mdb.jobs['Job-1']._Message(JOB_COMPLETED, {'time': 'Mon Nov  9 17:18:43 2026', 
+    'jobName': 'Job-1'})
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1-Copy_fZ', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='Job-2_Fz', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['Job-2_Fz'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-2_Fz']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 0, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-1-ASSEMBLY_M_SURF-1), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-3-ASSEMBLY_M_SURF-3), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-5-ASSEMBLY_M_SURF-5), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-7-ASSEMBLY_M_SURF-7), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_ASSEM2-1-1_SURF_CYLINDER-ASSEMBLY_ASSEM2-3-1_SURF_SHAFT), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '2 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\temp\\Job-2_Fz.odb', 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 17200, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2_Fz', 'memory': 2373.0})
+mdb.jobs['Job-2_Fz']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7502.0, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(MINIMUM_MEMORY, {'minimum_memory': 364.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'There is zero MOMENT everywhere in the model based on the default criterion. please check the value of the average MOMENT during the current iteration to verify that the MOMENT is small enough to be treated as zero. if not, please use the solution controls to reset the criterion for zero MOMENT.', 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Job-2_Fz', 'severe': 0, 'iterations': 1, 
+    'phase': STANDARD_PHASE, 'equilibrium': 1})
+mdb.jobs['Job-2_Fz']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-2_Fz'})
+mdb.jobs['Job-2_Fz']._Message(JOB_COMPLETED, {
+    'time': 'Mon Nov  9 17:40:17 2026', 'jobName': 'Job-2_Fz'})
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1-Copy_Fy', modelPrint=OFF, 
+    multiprocessingMode=DEFAULT, name='Job-3_Fy', nodalOutputPrecision=SINGLE, 
+    numCpus=1, numGPUs=0, queue=None, resultsFormat=ODB, scratch='', type=
+    ANALYSIS, userSubroutine='', waitHours=0, waitMinutes=0)
+mdb.jobs['Job-3_Fy'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-3_Fy']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 0, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'A 3D DISTRIBUTED COUPLING DEFINITION WITH ROTATIONAL COUPLING=STRUCTURAL WILL IGNORE THE STRUCTURAL ROTATIONAL COUPLING AS ALL OF NODES IN THE CLOUD ARE FROM ELEMENTS WHICH DO NOT HAVE ALL ROTATIONAL DEGREES OF FREEDOM ACTIVE', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-1-ASSEMBLY_M_SURF-1), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-3-ASSEMBLY_M_SURF-3), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-5-ASSEMBLY_M_SURF-5), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_S_SURF-7-ASSEMBLY_M_SURF-7), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': 'FOR *TIE PAIR (ASSEMBLY_ASSEM2-1-1_SURF_CYLINDER-ASSEMBLY_ASSEM2-3-1_SURF_SHAFT), ADJUSTED NODES WITH VERY SMALL ADJUSTMENTS WERE NOT PRINTED. SPECIFY *PREPRINT,MODEL=YES FOR COMPLETE PRINTOUT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': BATCHPRE_PHASE, 
+    'message': '2 elements are distorted. Either the isoparametric angles are out of the suggested limits or the triangular or tetrahedral quality measure is bad. The elements have been identified in element set WarnElemDistorted.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(ODB_FILE, {'phase': BATCHPRE_PHASE, 
+    'file': 'C:\\temp\\Job-3_Fy.odb', 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(COMPLETED, {'phase': BATCHPRE_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'clientHost': 'HP-14s', 'handle': 15052, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 0, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(MEMORY_ESTIMATE, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3_Fy', 'memory': 2373.0})
+mdb.jobs['Job-3_Fy']._Message(PHYSICAL_MEMORY, {'phase': STANDARD_PHASE, 
+    'physical_memory': 7502.0, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(MINIMUM_MEMORY, {'minimum_memory': 364.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(WARNING, {'phase': STANDARD_PHASE, 
+    'message': 'There is zero MOMENT everywhere in the model based on the default criterion. please check the value of the average MOMENT during the current iteration to verify that the MOMENT is small enough to be treated as zero. if not, please use the solution controls to reset the criterion for zero MOMENT.', 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(ODB_FRAME, {'phase': STANDARD_PHASE, 'step': 0, 
+    'frame': 1, 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(STATUS, {'totalTime': 1.0, 'attempts': 1, 
+    'timeIncrement': 1.0, 'increment': 1, 'stepTime': 1.0, 'step': 1, 
+    'jobName': 'Job-3_Fy', 'severe': 0, 'iterations': 1, 
+    'phase': STANDARD_PHASE, 'equilibrium': 1})
+mdb.jobs['Job-3_Fy']._Message(END_STEP, {'phase': STANDARD_PHASE, 'stepId': 1, 
+    'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(COMPLETED, {'phase': STANDARD_PHASE, 
+    'message': 'Analysis phase complete', 'jobName': 'Job-3_Fy'})
+mdb.jobs['Job-3_Fy']._Message(JOB_COMPLETED, {
+    'time': 'Mon Nov  9 18:34:33 2026', 'jobName': 'Job-3_Fy'})
+# Save by ADITYA ROY on 2026_11_10-18.56.43; build 2021 2020_03_06-20.20.37 167380
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.saveAs(pathName='D:/BTP - files/ProbeAnalysis2.cae')
+# Save by ADITYA ROY on 2026_11_11-01.51.55; build 2021 2020_03_06-20.20.37 167380
+# Save by ADITYA ROY on 2026_11_11-01.51.55; build 2021 2020_03_06-20.20.37 167380
